@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kad Untuk Sarah</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#DCECC9,#B8D8A3,#FAD4E5,#F7AFCB);
+  overflow:hidden;
+}
+
+.book{
+  position:relative;
+  width:430px;
+  height:520px;
+  perspective:1500px;
+  z-index:5;
+}
+
+.card{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:white;
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.25);
+  overflow:hidden;
+}
+
+.inside{
+  padding:35px;
+  text-align:center;
+  padding-top:45px;
+}
+
+.inside h1{
+  color:#5f8d4e;
+  font-size:32px;
+  margin-bottom:8px;
+}
+
+.inside h2{
+  color:#d63384;
+  font-size:22px;
+  margin-bottom:18px;
+}
+
+.inside p{
+  color:#555;
+  font-size:16px;
+  line-height:1.7;
+}
+
+.footer{
+  margin-top:20px;
+  color:#777;
+  font-style:italic;
+}
+
+.cover{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,#9FC490,#CDE7B0,#F7AFCB);
+  border-radius:20px;
+  transform-origin:left;
+  transition:1.2s;
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,0.25);
+  cursor:pointer;
+}
+
+.cover-content{
+  color:white;
+  padding:30px;
+}
+
+.cover-content h1{
+  font-size:34px;
+  margin-bottom:15px;
+}
+
+.cover-content p{
+  font-size:18px;
+}
+
+.heart{
+  font-size:65px;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+.book.open .cover{
+  transform:rotateY(-160deg);
+}
+
+.sakura{
+  position:fixed;
+  top:-40px;
+  font-size:24px;
+  pointer-events:none;
+  z-index:1;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  0%{
+    transform:translateY(-40px) rotate(0deg);
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0.8;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="book" onclick="openBook()">
+
+  <div class="card">
+    <div class="inside">
+      <h1>Untuk Sarah 💗</h1>
+      <h2>Selamat Habis Intern!</h2>
+
+      <p>
+        Tahniah Sarah kerana berjaya menamatkan latihan industri.
+        Semoga segala ilmu dan pengalaman sepanjang intern ini
+        menjadi kenangan yang indah serta permulaan yang baik
+        untuk masa depan Sarah.
+      </p>
+
+      <br>
+
+      <p>
+        Terima kasih sebab selalu baik, ceria dan sudi berkongsi
+        banyak kenangan sepanjang kita bersama.
+      </p>
+
+      <div class="footer">
+        Ikhlas daripada,<br>
+        <b>Farisha 💖 </b>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover">
+    <div class="cover-content">
+      <div class="heart">💖</div>
+      <h1>Kad Untuk Sarah</h1>
+      <p>Klik untuk buka kad</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function openBook(){
+
+  let book = document.querySelector(".book");
+  let cover = document.querySelector(".cover");
+
+  if(!book.classList.contains("open")){
+
+    book.classList.add("open");
+
+    setTimeout(function(){
+      cover.style.display = "none";
+    }, 1000);
+
+  }
+
+}
+
+function createSakura(){
+
+  const sakura = document.createElement("div");
+
+  sakura.className = "sakura";
+  sakura.innerHTML = "🌸";
+
+  sakura.style.left = Math.random() * window.innerWidth + "px";
+  sakura.style.animationDuration = (5 + Math.random() * 5) + "s";
+  sakura.style.fontSize = (18 + Math.random() * 18) + "px";
+
+  document.body.appendChild(sakura);
+
+  setTimeout(function(){
+    sakura.remove();
+  }, 10000);
+
+}
+
+setInterval(createSakura, 350);
+</script>
+
+</body>
+</html>
